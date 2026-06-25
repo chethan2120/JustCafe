@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Light default — avoids dark “letterbox” behind /menu; dark pages set their own root bg */
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Subtle film grain for premium landing backgrounds */
+.JustCafe-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+@keyframes JustCafe-bg-drift {
+  0% {
+    transform: scale(1.05) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate(-0.5%, -0.5%);
+  }
+}
+
+@keyframes JustCafe-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-JustCafe-bg-drift {
+  animation: JustCafe-bg-drift 28s ease-in-out infinite alternate;
+}
+
+.animate-JustCafe-fade-up {
+  animation: JustCafe-fade-up 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-JustCafe-bg-drift,
+  .animate-JustCafe-fade-up {
+    animation: none !important;
+  }
+  .animate-JustCafe-fade-up {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Dark routes (Landing, MarketingLayout) use bg-stone-950 on their root */
+
+/* Light theme – clean white/orange */
+.header-light {
+  @apply bg-white border-b border-slate-200 shadow-sm;
+}
+
+.card {
+  @apply bg-white rounded-2xl shadow-card p-4 transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5;
+}
+
+.pill-button-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-primary text-white px-4 py-2.5 text-sm font-semibold shadow-md hover:bg-primary-dark transition-all;
+}
+
+.pill-button-ghost {
+  @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-all;
+}
+
+.menu-card {
+  @apply bg-white rounded-2xl shadow-card overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5 border border-slate-100;
+}
+
+.menu-card-image {
+  @apply h-44 w-full object-cover bg-slate-100;
+}
+
+.img-fallback {
+  @apply bg-slate-200 flex items-center justify-center text-4xl text-slate-400;
+}
+
+/* Hide number-input spinners (up/down arrows) — still type digits freely */
+.input-no-spinner::-webkit-outer-spin-button,
+.input-no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-no-spinner {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}

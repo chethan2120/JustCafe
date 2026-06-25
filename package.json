@@ -1,0 +1,14 @@
+{
+  "name": "JustCafes--cafe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JustCafe — Supabase + Vite React client",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
