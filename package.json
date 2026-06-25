@@ -9,6 +9,6 @@
     "preview": "npm --prefix client run preview"
   },
   "engines": {
-    "node": "20.x"
+    "node": "24.x"
   }
 }
